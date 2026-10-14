@@ -1,4 +1,4 @@
-# Projeto Hortifruti
+# Projeto-Horti_Fruit
 
 Projeto em desenvolvimento para automatizar a análise de compras de hortifruti. O fluxo valida uma planilha Excel, calcula os custos por categoria, armazena os dados em SQLite e gera uma planilha para uso no Power BI.
 
