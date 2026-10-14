@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local source data and generated outputs
+/ListaPro.xlsx
+/banco_hortifruti.db
+/Base_PowerBI.xlsx
+/pandas
