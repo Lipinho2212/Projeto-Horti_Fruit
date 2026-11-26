@@ -15,6 +15,13 @@ COLUNAS_OBRIGATORIAS = {
 }
 
 
+def normalizar_texto(valor: object) -> object:
+	"""Padroniza espaços e capitalização, preservando outros tipos de valor."""
+	if not isinstance(valor, str):
+		return valor
+	return " ".join(valor.split()).upper()
+
+
 def carregar_dados(caminho_excel: Path) -> pd.DataFrame:
 	"""Lê o Excel e valida sua estrutura e os dados de compra."""
 	if not caminho_excel.is_file():
@@ -77,6 +84,14 @@ def carregar_dados(caminho_excel: Path) -> pd.DataFrame:
 		)
 
 	df["PREÇO UNITARIO"] = df["PREÇO UNITARIO"].fillna(0)
+	for coluna, coluna_normalizada in (
+		("CATEGORIA", "CATEGORIA_NORMALIZADA"),
+		("PRODUTO", "PRODUTO_NORMALIZADO"),
+	):
+		coluna_alterada = f"{coluna}_ALTERADO"
+		df[coluna_normalizada] = df[coluna].map(normalizar_texto)
+		df[coluna_alterada] = df[coluna_normalizada].ne(df[coluna])
+
 	return df
 
 
@@ -88,7 +103,9 @@ def main() -> None:
 		raise SystemExit(f"Erro ao carregar a planilha: {erro}") from erro
 
 	df["VALOR TOTAL PYTHON"] = df["QUANTIDADE"] * df["PREÇO UNITARIO"]
-	custo_por_categoria = df.groupby("CATEGORIA")["VALOR TOTAL PYTHON"].sum()
+	custo_por_categoria = df.groupby("CATEGORIA_NORMALIZADA")[
+		"VALOR TOTAL PYTHON"
+	].sum()
 	total_geral = custo_por_categoria.sum()
 
 	print("--- Custo por Categoria ---")

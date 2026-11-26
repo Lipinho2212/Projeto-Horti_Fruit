@@ -25,7 +25,7 @@ python analise.py
 python consulta.py
 ```
 
-O primeiro script valida os dados e recria a tabela `compras_ceasa` no banco SQLite. O segundo exporta essa tabela para `Base_PowerBI.xlsx`, que pode ser importado no Power BI.
+O primeiro script valida os dados, cria colunas normalizadas para categoria e produto e recria a tabela `compras_ceasa` no banco SQLite. Os valores originais são preservados. O segundo script exporta essa tabela para `Base_PowerBI.xlsx`, que pode ser importado no Power BI.
 
 ## Estrutura esperada da planilha
 
@@ -35,6 +35,17 @@ O primeiro script valida os dados e recria a tabela `compras_ceasa` no banco SQL
 | `PRODUTO` | Nome do item |
 | `QUANTIDADE` | Quantidade comprada; célula vazia é tratada como zero |
 | `PREÇO UNITARIO` | Preço por unidade |
+
+Na tabela SQLite e na exportação, `CATEGORIA` e `PRODUTO` mantêm os valores originais. Também são incluídas:
+
+| Coluna | Uso |
+| --- | --- |
+| `CATEGORIA_NORMALIZADA` | Categoria com espaços consecutivos reduzidos a um espaço, espaços externos removidos e letras em maiúsculas |
+| `PRODUTO_NORMALIZADO` | Produto com a mesma padronização de espaços e capitalização; acentos são preservados |
+| `CATEGORIA_ALTERADO` | Valor booleano que indica se a categoria normalizada difere da original |
+| `PRODUTO_ALTERADO` | Valor booleano que indica se o produto normalizado difere do original |
+
+A normalização é textual: não remove acentos, não tenta aproximar nomes parecidos e não agrupa nem elimina linhas da tabela principal. O resumo de custos por categoria usa `CATEGORIA_NORMALIZADA`; as colunas originais `CATEGORIA` e `PRODUTO` permanecem preservadas.
 
 O programa valida campos obrigatórios, valores numéricos e valores negativos. Produtos comprados precisam ter preço unitário preenchido.
 
